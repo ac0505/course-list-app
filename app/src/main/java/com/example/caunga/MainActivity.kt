@@ -8,13 +8,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -55,28 +55,25 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CourseListApp() {
-    Surface(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-    ) {
-        CoursesList(courseList = DataSource.topics)
+    Surface{
+        CoursesList(
+            courseList = DataSource.topics,
+            modifier = Modifier.statusBarsPadding().padding(top = 8.dp)
+        )
     }
 }
 @Composable
-fun CourseCard(topic: Topic) {
-    Card {
-        Row (
-            modifier = Modifier.wrapContentSize(),
-            verticalAlignment = Alignment.CenterVertically
-        ){
+fun CourseCard(topic: Topic, modifier: Modifier = Modifier) {
+    Card(modifier = modifier) {
+        Row {
             Image(
                 painter = painterResource(id = topic.imageResourceId),
                 contentDescription = null,
-                modifier = Modifier.size(68.dp),
+                modifier = Modifier
+                    .size(width = 68.dp, height = 68.dp)
+                    .aspectRatio(1f),
                 contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.width(8.dp))
 
             Column(
                 modifier = Modifier
@@ -130,12 +127,8 @@ fun CoursesList(courseList: List<Topic>, modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun CourseCardPreview() {
-    CourseCard(
-        topic = Topic(
-            R.string.architecture,
-            58,
-            R.drawable.architecture
-        )
-    )
+fun CourseListPreview() {
+    Caunga_CourseListAppTheme {
+        CourseListApp()
+    }
 }
